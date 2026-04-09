@@ -1,0 +1,48 @@
+@page{size:A4;margin:18mm 14mm;background:#1C1C1C}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{
+  font-family:"Gotham","Helvetica Neue",Helvetica,Arial,sans-serif;
+  background:#1C1C1C;color:#F7EEEB;font-size:10pt;line-height:1.5
+}
+h1,h2,h3{font-weight:700;letter-spacing:-.3px}
+.hero{text-align:center;padding:8mm 0 6mm}
+.hero .illus{width:38mm;height:38mm;margin:0 auto 4mm;
+  background:radial-gradient(circle at 50% 45%,rgba(230,78,16,.35),transparent 60%);
+  border-radius:50%}
+.hero .label{color:#a79b98;font-size:11pt;margin-bottom:3mm}
+.hero h1{font-size:26pt;margin-bottom:3mm}
+.hero .score{font-size:14pt;color:#E64E10;font-weight:600;margin-bottom:4mm}
+.hero p{max-width:150mm;margin:0 auto;color:#c9bdba}
+
+.section{margin-top:8mm}
+.section > h2{font-size:15pt;margin-bottom:4mm;color:#F7EEEB}
+
+.radar-wrap{display:flex;justify-content:center;margin:4mm 0 6mm}
+
+.pillar-desc{margin-bottom:3mm}
+.pillar-desc h3{color:#E64E10;font-size:11pt;margin-bottom:1mm}
+.pillar-desc p{color:#c9bdba;font-size:9pt}
+
+.pillar-block{page-break-inside:avoid;margin-top:6mm;
+  border:1px solid rgba(247,238,235,.12);border-radius:3mm;padding:4mm}
+.pillar-block .head{display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:3mm;padding-bottom:2mm;border-bottom:1px solid rgba(247,238,235,.1)}
+.pillar-block .head h3{color:#E64E10;font-size:12pt}
+.pillar-block .head .sc{color:#c9bdba;font-size:10pt}
+
+table.feedback{width:100%;border-collapse:collapse;font-size:8.5pt;margin-top:2mm}
+table.feedback th{text-align:left;padding:2mm;color:#E64E10;font-weight:600;
+  border-bottom:1px solid rgba(230,78,16,.3);font-size:8pt}
+table.feedback td{padding:2mm;vertical-align:top;color:#d4c9c5;
+  border-bottom:1px solid rgba(247,238,235,.08)}
+
+.levels-bar{display:flex;margin:6mm 0;gap:1mm;page-break-inside:avoid}
+.levels-bar .lvl{flex:1;padding:3mm 2mm;text-align:center;
+  background:rgba(247,238,235,.06);border-radius:2mm;font-size:7.5pt;color:#a79b98}
+.levels-bar .lvl.current{background:#E64E10;color:#fff;font-weight:700}
+.levels-bar .lvl.next{background:rgba(230,78,16,.2);color:#E64E10;font-weight:600}
+
+.summary-box{margin-top:6mm;padding:5mm;border:1px solid #E64E10;border-radius:3mm;
+  background:rgba(230,78,16,.06);page-break-inside:avoid}
+.summary-box h2{color:#E64E10;font-size:13pt;margin-bottom:3mm}
+.summary-box p{color:#d4c9c5;font-size:9.5pt;line-height:1.7}

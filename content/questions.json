@@ -1,0 +1,94 @@
+{
+  "pillars": [
+    "Governança Financeira",
+    "Pessoas",
+    "Planejamento & Análise",
+    "Processos",
+    "Tecnologia & Dados"
+  ],
+  "pillar_descriptions": {
+    "Governança Financeira": "PLACEHOLDER - descrição do pilar Governança Financeira.",
+    "Pessoas": "PLACEHOLDER - descrição do pilar Pessoas.",
+    "Planejamento & Análise": "PLACEHOLDER - descrição do pilar Planejamento & Análise.",
+    "Processos": "PLACEHOLDER - descrição do pilar Processos.",
+    "Tecnologia & Dados": "PLACEHOLDER - descrição do pilar Tecnologia & Dados."
+  },
+  "company_sizes": ["1-10", "11-50", "51-200", "201-500", "500+"],
+  "segments": ["PLACEHOLDER Segmento A", "PLACEHOLDER Segmento B", "PLACEHOLDER Segmento C"],
+  "roles": ["PLACEHOLDER Cargo A", "PLACEHOLDER Cargo B", "PLACEHOLDER Cargo C"],
+  "questions": [
+    {
+      "id": "q1",
+      "pillar": "Governança Financeira",
+      "title": "PLACEHOLDER - Pergunta 1 sobre governança?",
+      "description": "PLACEHOLDER - descrição longa opcional da pergunta 1.",
+      "options": [
+        {"id":"a","label":"PLACEHOLDER opção A","weight":0,"feedback":{"fraqueza":"PLACEHOLDER fraqueza.","acao":"PLACEHOLDER ação.","se_nao":"PLACEHOLDER consequência.","se_sim":"PLACEHOLDER benefício."}},
+        {"id":"b","label":"PLACEHOLDER opção B","weight":25,"feedback":{"fraqueza":"PLACEHOLDER fraqueza.","acao":"PLACEHOLDER ação.","se_nao":"PLACEHOLDER consequência.","se_sim":"PLACEHOLDER benefício."}},
+        {"id":"c","label":"PLACEHOLDER opção C","weight":50,"feedback":{"fraqueza":"PLACEHOLDER fraqueza.","acao":"PLACEHOLDER ação.","se_nao":"PLACEHOLDER consequência.","se_sim":"PLACEHOLDER benefício."}},
+        {"id":"d","label":"PLACEHOLDER opção D","weight":75,"feedback":{"fraqueza":"PLACEHOLDER fraqueza.","acao":"PLACEHOLDER ação.","se_nao":"PLACEHOLDER consequência.","se_sim":"PLACEHOLDER benefício."}},
+        {"id":"e","label":"PLACEHOLDER opção E","weight":100,"feedback":{"fraqueza":"PLACEHOLDER fraqueza.","acao":"PLACEHOLDER ação.","se_nao":"PLACEHOLDER consequência.","se_sim":"PLACEHOLDER benefício."}}
+      ]
+    },
+    {
+      "id": "q2",
+      "pillar": "Pessoas",
+      "title": "PLACEHOLDER - Pergunta 2 sobre pessoas?",
+      "description": "PLACEHOLDER - descrição longa opcional.",
+      "options": [
+        {"id":"a","label":"PLACEHOLDER opção A","weight":0,"feedback":{"fraqueza":"...","acao":"...","se_nao":"...","se_sim":"..."}},
+        {"id":"b","label":"PLACEHOLDER opção B","weight":25,"feedback":{"fraqueza":"...","acao":"...","se_nao":"...","se_sim":"..."}},
+        {"id":"c","label":"PLACEHOLDER opção C","weight":50,"feedback":{"fraqueza":"...","acao":"...","se_nao":"...","se_sim":"..."}},
+        {"id":"d","label":"PLACEHOLDER opção D","weight":75,"feedback":{"fraqueza":"...","acao":"...","se_nao":"...","se_sim":"..."}},
+        {"id":"e","label":"PLACEHOLDER opção E","weight":100,"feedback":{"fraqueza":"...","acao":"...","se_nao":"...","se_sim":"..."}}
+      ]
+    },
+    {
+      "id": "q3",
+      "pillar": "Planejamento & Análise",
+      "title": "PLACEHOLDER - Pergunta 3 sobre planejamento?",
+      "description": "PLACEHOLDER - descrição longa opcional.",
+      "options": [
+        {"id":"a","label":"PLACEHOLDER opção A","weight":0,"feedback":{"fraqueza":"...","acao":"...","se_nao":"...","se_sim":"..."}},
+        {"id":"b","label":"PLACEHOLDER opção B","weight":25,"feedback":{"fraqueza":"...","acao":"...","se_nao":"...","se_sim":"..."}},
+        {"id":"c","label":"PLACEHOLDER opção C","weight":50,"feedback":{"fraqueza":"...","acao":"...","se_nao":"...","se_sim":"..."}},
+        {"id":"d","label":"PLACEHOLDER opção D","weight":75,"feedback":{"fraqueza":"...","acao":"...","se_nao":"...","se_sim":"..."}},
+        {"id":"e","label":"PLACEHOLDER opção E","weight":100,"feedback":{"fraqueza":"...","acao":"...","se_nao":"...","se_sim":"..."}}
+      ]
+    },
+    {
+      "id": "q4",
+      "pillar": "Processos",
+      "title": "PLACEHOLDER - Pergunta 4 sobre processos?",
+      "description": "PLACEHOLDER - descrição longa opcional.",
+      "options": [
+        {"id":"a","label":"PLACEHOLDER opção A","weight":0,"feedback":{"fraqueza":"...","acao":"...","se_nao":"...","se_sim":"..."}},
+        {"id":"b","label":"PLACEHOLDER opção B","weight":25,"feedback":{"fraqueza":"...","acao":"...","se_nao":"...","se_sim":"..."}},
+        {"id":"c","label":"PLACEHOLDER opção C","weight":50,"feedback":{"fraqueza":"...","acao":"...","se_nao":"...","se_sim":"..."}},
+        {"id":"d","label":"PLACEHOLDER opção D","weight":75,"feedback":{"fraqueza":"...","acao":"...","se_nao":"...","se_sim":"..."}},
+        {"id":"e","label":"PLACEHOLDER opção E","weight":100,"feedback":{"fraqueza":"...","acao":"...","se_nao":"...","se_sim":"..."}}
+      ]
+    },
+    {
+      "id": "q5",
+      "pillar": "Tecnologia & Dados",
+      "title": "PLACEHOLDER - Pergunta 5 sobre tecnologia?",
+      "description": "PLACEHOLDER - descrição longa opcional.",
+      "options": [
+        {"id":"a","label":"PLACEHOLDER opção A","weight":0,"feedback":{"fraqueza":"...","acao":"...","se_nao":"...","se_sim":"..."}},
+        {"id":"b","label":"PLACEHOLDER opção B","weight":25,"feedback":{"fraqueza":"...","acao":"...","se_nao":"...","se_sim":"..."}},
+        {"id":"c","label":"PLACEHOLDER opção C","weight":50,"feedback":{"fraqueza":"...","acao":"...","se_nao":"...","se_sim":"..."}},
+        {"id":"d","label":"PLACEHOLDER opção D","weight":75,"feedback":{"fraqueza":"...","acao":"...","se_nao":"...","se_sim":"..."}},
+        {"id":"e","label":"PLACEHOLDER opção E","weight":100,"feedback":{"fraqueza":"...","acao":"...","se_nao":"...","se_sim":"..."}}
+      ]
+    }
+  ],
+  "levels": [
+    {"min":0,"max":24,"name":"Financista de Caderno","summary":"PLACEHOLDER - descrição do nível inicial."},
+    {"min":25,"max":50,"name":"Entusiasta do Excel","summary":"PLACEHOLDER - descrição do nível intermediário."},
+    {"min":51,"max":75,"name":"Expert no ERP","summary":"PLACEHOLDER - descrição do nível avançado."},
+    {"min":76,"max":90,"name":"Mestre dos Demonstrativos","summary":"PLACEHOLDER - descrição do nível sênior."},
+    {"min":91,"max":100,"name":"Analista padrão Wall Street","summary":"PLACEHOLDER - descrição do nível máximo."}
+  ],
+  "policy_text": "PLACEHOLDER - Usamos seus dados de contato e dados comerciais da empresa para contato, continuidade do atendimento e uso interno para operar e melhorar o serviço. Substitua este texto pela política oficial."
+}

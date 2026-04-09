@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <title>Diagnóstico — {{ sub.company_name }}</title>
+  <link rel="stylesheet" href="{{ pdf_css }}">
+</head>
+<body>
+
+<section class="hero">
+  <div class="illus"></div>
+  <div class="label">Nível de maturidade</div>
+  <h1>{{ level.name }}</h1>
+  <div class="score">{{ score }} / 100</div>
+  <p>{{ level.summary }}</p>
+</section>
+
+<section class="section">
+  <h2>Visão Geral — Por pilar</h2>
+  <div class="radar-wrap">{{ radar_svg|safe }}</div>
+  {% for p in pillars %}
+    <div class="pillar-desc">
+      <h3>{{ p }} — {{ per_pillar[p] }}%</h3>
+      <p>{{ pillar_descriptions[p] }}</p>
+    </div>
+  {% endfor %}
+</section>
+
+{% for p in pillars %}
+<section class="pillar-block">
+  <div class="head">
+    <h3>{{ p }}</h3>
+    <div class="sc">{{ per_pillar[p] }} / 100</div>
+  </div>
+  <table class="feedback">
+    <thead>
+      <tr>
+        <th>Fraquezas identificadas</th>
+        <th>Ações sugeridas</th>
+        <th>Se não executar</th>
+        <th>Se executar</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in feedback_by_pillar[p] %}
+      <tr>
+        <td>{{ row.fraqueza }}</td>
+        <td>{{ row.acao }}</td>
+        <td>{{ row.se_nao }}</td>
+        <td>{{ row.se_sim }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endfor %}
+
+<div class="levels-bar">
+  {% for lv in levels %}
+  <div class="lvl {% if lv.name==level.name %}current{% elif loop.index0 == current_level_idx+1 %}next{% endif %}">
+    {{ lv.min }}-{{ lv.max }}<br><strong>{{ lv.name }}</strong>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="summary-box">
+  <h2>Resumo do Diagnóstico</h2>
+  <p>{{ level.summary }}</p>
+  <p style="margin-top:3mm">Empresa: <strong>{{ sub.company_name }}</strong> · Segmento: {{ sub.segment }} · Porte: {{ sub.company_size }}</p>
+</div>
+
+</body>
+</html>

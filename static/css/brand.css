@@ -1,0 +1,18 @@
+/* Identidade visual — id_visual.md */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+:root{
+  --cobre:#E64E10;
+  --cobre-hover:#C93E08;
+  --aco-quente:#5B4B48;
+  --off-white:#F7EEEB;
+  --preto:#1C1C1C;
+  /* Gotham é proprietária. Troque por arquivo local se tiver licença. */
+  --font:"Gotham","Montserrat",system-ui,-apple-system,sans-serif;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{font-family:var(--font);-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+input,select{font-family:inherit}
+a{color:inherit}

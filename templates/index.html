@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Diagnóstico de Maturidade</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/brand.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/form.css') }}">
+</head>
+<body>
+
+<div id="progress-top" class="progress-top"></div>
+
+<!-- Tela 1: dados da empresa -->
+<section class="screen active" data-screen="1">
+  <div class="screen-inner">
+    <div class="step-number">1 / 2</div>
+    <div class="step-body">
+      <h1>Dados da sua empresa</h1>
+      <p class="subtitle">Informe seus dados corporativos para geração do relatório final</p>
+      <form id="form-company">
+        <div class="field">
+          <label>Nome da Empresa</label>
+          <input name="company_name" placeholder="Nome da Empresa" required>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label>Número de Colaboradores</label>
+            <select name="company_size" required>
+              <option value="" disabled selected>Selecione</option>
+              {% for s in data.company_sizes %}<option>{{ s }}</option>{% endfor %}
+            </select>
+          </div>
+          <div class="field">
+            <label>Segmento</label>
+            <select name="segment" required>
+              <option value="" disabled selected>Selecione</option>
+              {% for s in data.segments %}<option>{{ s }}</option>{% endfor %}
+            </select>
+          </div>
+        </div>
+        <div class="field" style="max-width:calc(50% - 10px)">
+          <label>Cargo atual</label>
+          <select name="role" required>
+            <option value="" disabled selected>Selecione</option>
+            {% for s in data.roles %}<option>{{ s }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="cta-wrap"><button class="btn" type="submit">Continuar</button></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Tela 2: seus dados -->
+<section class="screen" data-screen="2">
+  <div class="screen-inner">
+    <div class="step-number">2 / 2</div>
+    <div class="step-body">
+      <h1>Seus dados</h1>
+      <p class="subtitle">Informe seus dados pessoais para entrarmos em contato</p>
+      <form id="form-personal">
+        <div class="field">
+          <label>Seu nome</label>
+          <input name="user_name" placeholder="Digite seu nome" required>
+        </div>
+        <div class="field">
+          <label>Seu email</label>
+          <input name="user_email" type="email" placeholder="nome@exemplo.com" required>
+        </div>
+        <div class="field" style="max-width:calc(50% - 10px)">
+          <label>Seu celular</label>
+          <input id="phone" name="user_phone" placeholder="(00) 00000-0000" required>
+        </div>
+        <div class="cta-wrap"><button class="btn" type="submit">Iniciar diagnóstico →</button></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Tela 3 e 4: perguntas (mesma estrutura; 4 dispara modal) -->
+<section class="screen" data-screen="3">
+  <div class="screen-inner">
+    <div class="step-number" id="q-counter">1 / 1</div>
+    <div class="step-body">
+      <h1 id="q-title">—</h1>
+      <a class="q-desc-toggle" id="q-desc-toggle">ver descrição ⌄</a>
+      <div class="q-desc" id="q-desc"></div>
+      <div class="options" id="q-options"></div>
+    </div>
+  </div>
+</section>
+<section class="screen" data-screen="4"></section>
+
+<!-- Tela 6: resultado -->
+<section class="screen result" data-screen="6">
+  <div class="result-header">
+    <button class="btn ghost" id="btn-email">✉ Reenviar por Email</button>
+    <button class="btn" id="btn-pdf">⬇ Baixar PDF</button>
+  </div>
+  <div class="result-body">
+    <div class="result-illus">📊</div>
+    <div class="result-label">Nível de maturidade</div>
+    <div class="result-level" id="r-level">—</div>
+    <div class="result-score" id="r-score">— / 100</div>
+    <p class="result-summary" id="r-summary"></p>
+  </div>
+</section>
+
+<!-- Navegação perguntas (fixed) -->
+<div class="q-nav" id="q-nav" style="display:none">
+  <button id="q-prev" title="Anterior">‹</button>
+  <button id="q-next" title="Próximo">›</button>
+</div>
+<div class="brand-footer">Diagnóstico de Maturidade<br>da Gestão Financeira</div>
+
+<!-- Modal ação (gerar/revisar) -->
+<div class="modal-backdrop" id="modal-action">
+  <div class="action-modal">
+    <button class="btn" id="btn-gerar">📄 Gerar Relatório</button>
+    <button class="btn ghost" id="btn-revisar">Revisar Respostas</button>
+  </div>
+</div>
+
+<!-- Modal consentimento -->
+<div class="modal-backdrop" id="modal-consent">
+  <div class="modal">
+    <h2>Política para uso de dados</h2>
+    <p>{{ data.policy_text }}</p>
+    <div class="consent-row">
+      <input type="checkbox" id="consent-check">
+      <label for="consent-check">Eu aceito a <u>Política para uso de dados</u></label>
+    </div>
+    <button class="btn" id="btn-consent" disabled style="width:100%">Aceitar e ver meu Resultado</button>
+  </div>
+</div>
+
+<script>
+  window.DATA = {{ data_json|safe }};
+  // mostrar q-nav só nas telas de pergunta
+  const obs = new MutationObserver(()=>{
+    const s = document.querySelector('.screen.active')?.dataset.screen;
+    document.getElementById('q-nav').style.display = (s==='3'||s==='4')?'flex':'none';
+  });
+  document.querySelectorAll('.screen').forEach(el=>obs.observe(el,{attributes:true}));
+</script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
